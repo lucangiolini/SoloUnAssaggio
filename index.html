@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Solo un assaggio</title>
+<meta name="claude:search" content="Solo un assaggio è un gioco arcade sulla polenta concia: con un dito si ruba dal paiolo mentre la Nonna è di spalle. Più si resta nel paiolo più il boccone cresce, ma i fili di formaggio tradiscono e il cucchiaio è uno solo. Alla fine si manda la cartolina del furto a un amico, che gioca lo stesso paiolo. Ci sono anche il Colpo del giorno uguale per tutti, la sfida in due sullo stesso telefono, otto case con le loro guardie e la ricetta vera.">
+<meta name="description" content="Ruba la polenta concia dal paiolo mentre la Nonna è di spalle. Un cucchiaio solo, nessun tetto.">
+<link rel="canonical" href="https://lucangiolini.github.io/SoloUnAssaggio/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Solo un assaggio">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Solo un assaggio">
+<meta property="og:description" content="Stesso paiolo, stessa Nonna, un cucchiaio solo. Vediamo quanta ne rubi tu.">
+<meta property="og:url" content="https://lucangiolini.github.io/SoloUnAssaggio/">
+<meta property="og:image" content="https://lucangiolini.github.io/SoloUnAssaggio/anteprima.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un uomo con la barba ruba polenta concia dal paiolo, coi fili di formaggio che lo tradiscono, mentre la Nonna lo guarda.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Solo un assaggio">
+<meta name="twitter:description" content="Stesso paiolo, stessa Nonna, un cucchiaio solo. Vediamo quanta ne rubi tu.">
+<meta name="twitter:image" content="https://lucangiolini.github.io/SoloUnAssaggio/anteprima.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#8A2C1E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Un assaggio">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-schermo="home">
+<i id="sicuro" aria-hidden="true"></i>
+<canvas id="cv" tabindex="-1" role="application" aria-label="Il paiolo. Trascina il cucchiaio su per pescare e giù per mangiare. Da tastiera: freccia su o spazio per pescare, destra e sinistra per mescolare, rilascia per mangiare."></canvas>
+
+<main id="home" class="schermo">
+  <h1><span>Solo un</span> assaggio</h1>
+  <div class="menu">
+    <p id="nonna"><b>La nonna ha scritto</b><span id="nonna-t"></span></p>
+    <button id="b-via" class="big gigante">Ruba<small id="via-s"></small></button>
+    <div class="due">
+      <button id="b-duello" class="alt">In due<small>Stesso telefono</small></button>
+      <button id="b-giorno" class="alt">Colpo del giorno<small id="giorno-s"></small></button>
+    </div>
+    <nav aria-label="Altro"><button id="b-case">Le otto case</button><button id="b-med">Medaglie</button><button id="b-opz">Opzioni</button><button id="b-ric">Ricetta</button></nav>
+    <p id="installa" hidden><span>Per tenerlo a portata di cucchiaio: Condividi, poi «Aggiungi alla schermata Home».</span><button id="b-installa" aria-label="Nascondi il suggerimento">×</button></p>
+  </div>
+</main>
+
+<section id="sfida" class="schermo" aria-labelledby="sfida-t">
+  <canvas id="sfida-c" role="img" aria-label="Nonna Ida ti guarda"></canvas>
+  <div class="menu">
+    <h2 id="sfida-t">Ti hanno lasciato <span id="sfida-g"></span> da battere</h2>
+    <p id="sfida-fz"></p>
+    <p>Finché la Nonna canta, pesca e mangia. Se smette, giù.</p>
+    <button id="b-sfida" class="big gigante">Ruba</button>
+  </div>
+</section>
+
+<section id="fine" class="schermo" aria-labelledby="fine-t">
+  <div id="fine-foto"></div>
+  <div class="menu">
+    <h2 id="fine-t"></h2><p id="fine-s"></p>
+    <button id="b-ancora" class="big gigante">Ancora<small id="ancora-s"></small></button>
+    <button id="b-manda" class="alt"><span id="manda-t">Sfida qualcuno</span></button>
+    <div id="toma" hidden></div>
+    <nav aria-label="Altro"><button id="b-duello2">In due</button><button id="b-home">Home</button></nav>
+  </div>
+</section>
+
+<section id="duello" class="schermo" aria-label="In due"></section>
+
+<section id="case" class="schermo" aria-labelledby="case-t">
+  <header><button id="b-indietro" aria-label="Torna alla schermata iniziale">‹</button><h2 id="case-t">Le case</h2><b id="case-stelle" role="img"></b></header>
+  <ol id="lista"></ol>
+</section>
+
+<section id="gioco" class="schermo" aria-label="Partita">
+  <button id="b-pausa" aria-label="Pausa"><i></i><i></i></button>
+  <p id="gira">Gira il telefono: in piedi si ruba meglio.</p>
+</section>
+
+<div id="velo"><div id="scheda" role="dialog" aria-modal="true" aria-labelledby="scheda-t" tabindex="-1"></div></div>
+<p id="voce" class="sr" aria-live="polite"></p>
+<noscript>Per rubare la polenta serve JavaScript acceso.</noscript>
+
+<script src="nucleo.js"></script>
+<script src="serate.js"></script>
+<script src="testi.js"></script>
+<script src="tratto.js"></script>
+<script src="ambienti.js"></script>
+<script src="arte-guardie.js"></script>
+<script src="scena.js"></script>
+<script src="copertina.js"></script>
+<script src="audio.js"></script>
+<script src="condividi.js"></script>
+<script src="duello.js"></script>
+<script src="schermate.js"></script>
+<script src="gioco.js"></script>
+</body>
+</html>
